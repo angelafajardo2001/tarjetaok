@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación Digital - Angela Sofía Fajardo Muñoz</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f0f0f0; 
+        }
+        .font-playfair { 
+            font-family: 'Playfair Display', serif; 
+        }
+        .darkpurple-gradient { 
+            background: linear-gradient(145deg, #2C0B75, #1A054F); 
+            box-shadow: 0 4px 10px rgba(44, 11, 117, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3); 
+        }
+        .button-3d:active { 
+            transform: translateY(2px); 
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+        }
+        .name-color { 
+            color: #0B0B42; 
+        }
+        .icon-bg { 
+            background: linear-gradient(145deg, #1F0659, #120235); 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.25), inset 0 -1px 1px rgba(0,0,0,0.3); 
+        }
+        .icon-color { 
+            color: #ffffff; 
+        }
+        .install-tab-active { 
+            border-bottom-width: 2px; 
+            border-color: #2C0B75; 
+            color: #2C0B75; 
+            font-weight: 600;
+        }
+        .course-details { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out; 
+        }
+        .course-details.open { 
+            max-height: 800px; 
+            padding-top: 1rem; 
+            padding-bottom: 1rem; 
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen sm:p-4">
+
+    <div class="w-full sm:max-w-sm mx-auto bg-white rounded-none sm:rounded-3xl overflow-hidden relative shadow-2xl">
+        <!-- Floating Header Action Buttons -->
+        <a href="#" id="installButton" class="absolute top-4 left-4 z-20 w-12 h-12 bg-black/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-black/40 transition-colors" title="Instalar App">
+            <i class="fas fa-mobile-screen-button text-2xl"></i>
+        </a>
+        <a href="tel:+573158509283" class="absolute top-4 right-4 z-20 w-12 h-12 bg-black/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-black/40 transition-colors" title="Llamar">
+            <i class="fas fa-phone-alt text-2xl"></i>
+        </a>
+
+        <!-- Header Image & Profile Information -->
+        <div class="relative text-center pb-8 bg-white">
+            <div class="absolute top-0 left-0 w-full h-[320px] bg-gradient-to-b from-[#0B0B42] to-[#050521]">
+                <img src="https://i.postimg.cc/j5tY1wvN/Gemini-Generated-Image-6q8fhl6q8fhl6q8f.jpg" alt="Angela Sofía Fajardo Muñoz" class="w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/400x320/0B0B42/ffffff?text=Angela+Sofia'">
+                <div class="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-white to-transparent"></div>
+            </div>
+            <div class="relative z-10 pt-[280px]">
+                <h1 class="font-playfair text-3xl tracking-widest uppercase name-color mt-2 leading-tight">
+                    <span class="block font-light">Angela Sofía</span> 
+                    <span class="block font-bold">Fajardo Muñoz</span>
+                </h1>
+                <p class="text-sm tracking-[0.2em] text-[#0B0B42] mt-2 font-medium">Bióloga</p>
+                <h2 class="text-2xl font-light text-[#0B0B42] mt-8">¡Bienvenida(o)!</h2>
+            </div>
+        </div>
+
+        <div class="p-6 pt-4 space-y-5 bg-white rounded-b-3xl">
+            <!-- WhatsApp Button -->
+            <a href="https://wa.me/573158509283" target="_blank" rel="noopener noreferrer" class="relative flex items-center h-14 rounded-full darkpurple-gradient button-3d group transition-transform">
+                <div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg">
+                    <i class="fab fa-whatsapp text-4xl icon-color"></i>
+                </div>
+                <span class="w-full pl-16 text-center text-white font-medium uppercase tracking-wider">WhatsApp</span>
+            </a>
+
+            <!-- Schedule Button -->
+            <a href="#" id="scheduleButton" class="relative flex items-center h-14 rounded-full darkpurple-gradient button-3d group transition-transform">
+                <div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg">
+                    <i class="fas fa-clock text-3xl icon-color"></i>
+                </div>
+                <span class="w-full pl-12 text-center text-white font-medium uppercase tracking-wider">Horario</span>
+            </a>
+
+            <!-- Advisories Button -->
+            <a href="#" id="coursesButton" class="relative flex items-center h-14 rounded-full darkpurple-gradient button-3d group transition-transform">
+                <div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg">
+                    <i class="fas fa-comments text-3xl icon-color"></i>
+                </div>
+                <span class="w-full pl-12 text-center text-white font-medium uppercase tracking-wider">Asesorías</span>
+            </a>
+
+            <!-- Investigation Button -->
+            <a href="#" id="proceduresButton" class="relative flex items-center h-14 rounded-full darkpurple-gradient button-3d group transition-transform">
+                <div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg">
+                    <i class="fas fa-microscope text-3xl icon-color"></i>
+                </div>
+                <span class="w-full pl-12 text-center text-white font-medium uppercase tracking-wider">Investigación</span>
+            </a>
+
+            <!-- QR Share Button -->
+            <a href="#" id="qrButton" class="relative flex items-center h-14 rounded-full darkpurple-gradient button-3d group transition-transform">
+                <div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg">
+                    <i class="fas fa-qrcode text-3xl icon-color"></i>
+                </div>
+                <span class="w-full pl-12 text-center text-white font-medium uppercase tracking-wider">Compartir QR</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Schedule Modal Popup -->
+    <div id="schedulePopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden backdrop-blur-sm">
+        <div class="bg-[#FFFBF5] rounded-2xl p-6 shadow-xl relative max-w-sm w-full">
+            <button id="closeSchedulePopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl hover:opacity-75 transition-opacity" aria-label="Cerrar">&times;</button>
+            <h3 class="text-2xl font-medium mb-4 font-playfair text-[#0B0B42] text-center">Nuestro Horario</h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span class="font-medium text-gray-700">Lunes a Viernes</span> 
+                    <span class="text-gray-900 font-semibold">8:00 AM - 6:00 PM</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-medium text-gray-700">Sábados</span> 
+                    <span class="text-gray-900 font-semibold">8:00 AM - 2:00 PM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Modal Popup -->
+    <div id="qrPopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden backdrop-blur-sm">
+        <div class="bg-[#FFFBF5] rounded-2xl p-8 text-center shadow-xl relative max-w-xs w-full">
+            <button id="closeQrPopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl hover:opacity-75 transition-opacity" aria-label="Cerrar">&times;</button>
+            <h3 class="text-xl font-medium mb-4 font-playfair text-[#0B0B42]">Escanea para Compartir</h3>
+            <img src="https://i.postimg.cc/MpqfXCLR/qr-tarjeta.png" alt="Código QR" class="w-full h-auto rounded-lg shadow-sm" onerror="this.src='https://placehold.co/300x300/0B0B42/ffffff?text=QR+Code'">
+        </div>
+    </div>
+
+    <!-- Investigation Modal Popup -->
+    <div id="proceduresPopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden backdrop-blur-sm">
+        <div class="bg-[#FFFBF5] rounded-2xl p-6 shadow-xl relative max-w-sm w-full">
+            <button id="closeProceduresPopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl hover:opacity-75 transition-opacity" aria-label="Cerrar">&times;</button>
+            <h3 class="text-2xl font-medium mb-4 font-playfair text-[#0B0B42] text-center">Investigación</h3>
+            <div class="text-center italic text-gray-500 py-4">Contenido de investigación aquí...</div>
+        </div>
+    </div>
+
+    <!-- Advisories Modal Popup -->
+    <div id="coursesPopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden backdrop-blur-sm">
+        <div class="bg-[#FFFBF5] rounded-2xl p-6 shadow-xl relative max-w-sm w-full h-[80vh] overflow-y-auto">
+            <button id="closeCoursesPopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl hover:opacity-75 transition-opacity" aria-label="Cerrar">&times;</button>
+            <h3 class="text-2xl font-medium mb-4 font-playfair text-[#0B0B42] text-center">Asesorías</h3>
+            <div class="space-y-4">
+                <div class="border border-[#2C0B75] rounded-lg p-3 bg-white/50">
+                    <h4 class="font-bold text-[#2C0B75]">Inteligencia Artificial Generativa</h4>
+                    <button class="course-info-toggle text-sm text-[#2C0B75] font-bold mt-1 flex items-center gap-1 focus:outline-none">
+                        <span>MÁS INFO</span> <span>&rarr;</span>
+                    </button>
+                    <div class="course-details text-xs text-gray-600 space-y-1">
+                        <p>&bull; Introducción a la IA Generativa</p>
+                        <p>&bull; Uso de modelos de lenguaje</p>
+                        <p>&bull; Ingeniería de prompts</p>
+                        <p>&bull; Generación de texto, imágenes, audio y video</p>
+                        <p>&bull; Automatización de contenidos</p>
+                        <p>&bull; Creación de asistentes virtuales y chatbots</p>
+                    </div>
+                </div>
+
+                <div class="border border-[#2C0B75] rounded-lg p-3 bg-white/50">
+                    <h4 class="font-bold text-[#2C0B75]">Procesamiento de Lenguaje Natural</h4>
+                    <button class="course-info-toggle text-sm text-[#2C0B75] font-bold mt-1 flex items-center gap-1 focus:outline-none">
+                        <span>MÁS INFO</span> <span>&rarr;</span>
+                    </button>
+                    <div class="course-details text-xs text-gray-600 space-y-1">
+                        <p>&bull; Fundamentos del PLN</p>
+                        <p>&bull; Análisis de sentimientos</p>
+                        <p>&bull; Clasificación de textos</p>
+                        <p>&bull; Resumen automático de documentos</p>
+                        <p>&bull; Traducción automática</p>
+                        <p>&bull; Sistemas conversacionales inteligentes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install App Modal Popup -->
+    <div id="installPopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden backdrop-blur-sm">
+        <div class="bg-[#FFFBF5] rounded-2xl p-6 shadow-xl relative max-w-sm w-full">
+            <button id="closeInstallPopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl hover:opacity-75 transition-opacity" aria-label="Cerrar">&times;</button>
+            <h3 class="text-xl font-medium text-center text-[#0B0B42] mb-4">Instalar en Dispositivo</h3>
+            <div class="flex border-b border-gray-200 mb-4">
+                <button id="iosTab" class="flex-1 p-2 install-tab-active transition-colors">iOS</button>
+                <button id="androidTab" class="flex-1 p-2 text-gray-500 hover:text-[#2C0B75] transition-colors">Android</button>
+            </div>
+            <div id="iosInstructions" class="text-sm text-gray-700 leading-relaxed">
+                Toca el icono de <strong>Compartir</strong> <i class="fas fa-share-nodes text-[#2C0B75]"></i> y selecciona <strong>"Añadir a pantalla de inicio"</strong>.
+            </div>
+            <div id="androidInstructions" class="hidden text-sm text-gray-700 leading-relaxed">
+                Toca los <strong>tres puntos</strong> <i class="fas fa-ellipsis-vertical text-[#2C0B75]"></i> y selecciona <strong>"Añadir a pantalla de inicio"</strong>.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const openPopup = (id) => document.getElementById(id)?.classList.remove('hidden');
+        const closePopup = (id) => document.getElementById(id)?.classList.add('hidden');
+
+        // Schedule Modal Controls
+        document.getElementById('scheduleButton').onclick = (e) => { 
+            e.preventDefault(); 
+            openPopup('schedulePopup'); 
+        };
+        document.getElementById('closeSchedulePopup').onclick = () => closePopup('schedulePopup');
+        
+        // QR Code Modal Controls
+        document.getElementById('qrButton').onclick = (e) => { 
+            e.preventDefault(); 
+            openPopup('qrPopup'); 
+        };
+        document.getElementById('closeQrPopup').onclick = () => closePopup('qrPopup');
+
+        // Courses Modal Controls
+        document.getElementById('coursesButton').onclick = (e) => { 
+            e.preventDefault(); 
+            openPopup('coursesPopup'); 
+        };
+        document.getElementById('closeCoursesPopup').onclick = () => closePopup('coursesPopup');
+
+        // Procedures Modal Controls
+        document.getElementById('proceduresButton').onclick = (e) => { 
+            e.preventDefault(); 
+            openPopup('proceduresPopup'); 
+        };
+        document.getElementById('closeProceduresPopup').onclick = () => closePopup('proceduresPopup');
+
+        // Install Modal Controls
+        document.getElementById('installButton').onclick = (e) => { 
+            e.preventDefault(); 
+            openPopup('installPopup'); 
+        };
+        document.getElementById('closeInstallPopup').onclick = () => closePopup('installPopup');
+
+        document.querySelectorAll('.course-info-toggle').forEach(btn => {
+            btn.onclick = () => {
+                const details = btn.nextElementSibling;
+                if (details) {
+                    details.classList.toggle('open');
+                }
+            };
+        });
+
+        const iosTab = document.getElementById('iosTab');
+        const androidTab = document.getElementById('androidTab');
+        const iosInstructions = document.getElementById('iosInstructions');
+        const androidInstructions = document.getElementById('androidInstructions');
+
+        if (iosTab && androidTab && iosInstructions && androidInstructions) {
+            iosTab.onclick = () => {
+                iosInstructions.classList.remove('hidden');
+                androidInstructions.classList.add('hidden');
+                iosTab.classList.add('install-tab-active');
+                androidTab.classList.remove('install-tab-active');
+                androidTab.classList.add('text-gray-500');
+            };
+
+            androidTab.onclick = () => {
+                androidInstructions.classList.remove('hidden');
+                iosInstructions.classList.add('hidden');
+                androidTab.classList.add('install-tab-active');
+                androidTab.classList.remove('text-gray-500');
+                iosTab.classList.remove('install-tab-active');
+                iosTab.classList.add('text-gray-500');
+            };
+        }
+
+        // Close modals when clicking overlay background
+        window.onclick = (e) => {
+            if (e.target.classList.contains('fixed')) {
+                e.target.classList.add('hidden');
+            }
+        };
+    </script>
+</body>
+</html>
